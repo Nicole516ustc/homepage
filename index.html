@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yifan Mao – Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lora:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFF9F0;
+    --card: rgba(255,255,255,0.55);
+    --card-border: rgba(255,255,255,0.7);
+    --card-hover: rgba(255,255,255,0.75);
+    --text: #1A1A2E;
+    --text-soft: #5A5A72;
+    --coral: #FF6B6B;
+    --coral-light: rgba(255,107,107,0.1);
+    --ocean: #4ECDC4;
+    --ocean-light: rgba(78,205,196,0.1);
+    --gold: #FFB347;
+    --gold-light: rgba(255,179,71,0.1);
+    --violet: #A78BFA;
+    --violet-light: rgba(167,139,250,0.1);
+    --rose: #F472B6;
+    --rose-light: rgba(244,114,182,0.1);
+    --border: rgba(0,0,0,0.06);
+    --glass-blur: blur(20px);
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'Lora', Georgia, serif;
+    --font-zh: 'Noto Serif SC', '宋体', serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+  [data-lang="zh"],body.zh .hero-name,body.zh .hero-role,
+  body.zh .about-card,body.zh .hobby-showcase-desc,
+  body.zh .award-name,body.zh .award-meta{font-family:var(--font-zh)}
+
+  /* Subtle paper grain texture */
+  body::before{
+    content:'';position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;
+    opacity:.028;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* === Blobs with scroll parallax === */
+  .blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.18;pointer-events:none;z-index:0;animation:blobFloat 20s ease-in-out infinite alternate;will-change:transform}
+  .blob-1{width:550px;height:550px;background:var(--coral);top:-150px;right:-120px}
+  .blob-2{width:450px;height:450px;background:var(--ocean);bottom:8%;left:-100px;animation-delay:-7s}
+  .blob-3{width:380px;height:380px;background:var(--gold);top:45%;right:5%;animation-delay:-14s}
+  .blob-4{width:300px;height:300px;background:var(--violet);top:70%;left:20%;animation-delay:-3s}
+  @keyframes blobFloat{0%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,15px) scale(.95)}100%{transform:translate(10px,-10px) scale(1.02)}}
+
+  /* === Glass === */
+  .glass{background:var(--card);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--card-border);border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,.04);transition:all .4s cubic-bezier(.25,.8,.25,1)}
+  .glass:hover{background:var(--card-hover);box-shadow:0 16px 48px rgba(0,0,0,.07);transform:translateY(-2px)}
+
+  /* === Nav with scroll shadow === */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,249,240,.75);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+  nav.scrolled{box-shadow:0 4px 20px rgba(0,0,0,.06)}
+  .nav-inner{max-width:960px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px}
+  .nav-logo{font-family:var(--font-display);font-size:1.2rem;color:var(--coral);transition:opacity .3s}
+  .nav-logo:hover{opacity:.7}
+  .nav-right{display:flex;align-items:center;gap:1.5rem}
+  .nav-links{display:flex;gap:1.6rem}
+  .nav-links a{font-size:.78rem;font-weight:600;color:var(--text-soft);text-decoration:none;letter-spacing:.05em;text-transform:uppercase;transition:color .25s;position:relative;padding-bottom:2px}
+  .nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--coral);border-radius:1px;transition:width .3s cubic-bezier(.25,.8,.25,1)}
+  .nav-links a:hover{color:var(--coral)}
+  .nav-links a:hover::after{width:100%}
+  .lang-btn{font-family:var(--font-mono);font-size:.7rem;font-weight:700;padding:.3rem .7rem;border-radius:8px;border:1.5px solid var(--border);background:var(--card);color:var(--text-soft);cursor:pointer;transition:all .25s;letter-spacing:.04em;backdrop-filter:var(--glass-blur)}
+  .lang-btn:hover{border-color:var(--ocean);color:var(--ocean);background:var(--ocean-light)}
+  .music-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);color:var(--text-soft);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;backdrop-filter:var(--glass-blur)}
+  .music-btn:hover{border-color:var(--coral);color:var(--coral);background:var(--coral-light)}
+  .bar-wrap{display:flex;align-items:flex-end;gap:2px;height:14px}
+  .bar{width:3px;background:currentColor;border-radius:1px;transition:height .3s}
+  .music-btn.playing .bar:nth-child(1){height:6px;animation:barAnim .5s 0s ease-in-out infinite alternate}
+  .music-btn.playing .bar:nth-child(2){height:10px;animation:barAnim .5s .15s ease-in-out infinite alternate}
+  .music-btn.playing .bar:nth-child(3){height:4px;animation:barAnim .5s .3s ease-in-out infinite alternate}
+  .music-btn.playing .bar:nth-child(4){height:8px;animation:barAnim .5s .1s ease-in-out infinite alternate}
+  .music-btn:not(.playing) .bar{height:3px!important;animation:none!important}
+  @keyframes barAnim{0%{height:4px}100%{height:14px}}
+
+  /* === Hero === */
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:7rem 2rem 5rem;position:relative;z-index:1;overflow:hidden}
+  #heroCanvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .hero-inner{max-width:960px;width:100%;display:flex;align-items:center;gap:4rem;position:relative;z-index:1}
+
+  /* Photo with double ring glow */
+  .hero-photo-wrap{flex-shrink:0;position:relative;animation:floatIn .9s cubic-bezier(.22,1,.36,1) both}
+  .hero-photo-frame{width:250px;height:250px;border-radius:32px;overflow:hidden;border:3px solid rgba(255,255,255,.85);box-shadow:0 0 0 6px rgba(255,107,107,.08),0 0 0 12px rgba(78,205,196,.06),0 20px 60px rgba(255,107,107,.14),0 8px 24px rgba(78,205,196,.10);transform:rotate(-3deg);transition:transform .5s cubic-bezier(.25,.8,.25,1),box-shadow .5s ease}
+  .hero-photo-frame:hover{transform:rotate(0deg) scale(1.04);box-shadow:0 0 0 6px rgba(255,107,107,.12),0 0 0 12px rgba(78,205,196,.08),0 28px 70px rgba(255,107,107,.18),0 12px 32px rgba(78,205,196,.12)}
+  .hero-photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-photo-placeholder{width:100%;height:100%;background:linear-gradient(135deg,var(--coral-light),var(--ocean-light),var(--violet-light));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:3.5rem;color:var(--coral);user-select:none}
+
+  .geo-float{position:absolute;pointer-events:none;z-index:-1}
+  .geo-float.circle{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--coral);opacity:.35;top:-24px;right:-20px;animation:geoOrbit 8s ease-in-out infinite}
+  .geo-float.triangle{width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:24px solid var(--ocean);opacity:.3;bottom:20px;left:-28px;animation:geoOrbit 10s 1s ease-in-out infinite reverse}
+  .geo-float.diamond{width:20px;height:20px;background:var(--gold);opacity:.3;top:50%;right:-30px;transform:rotate(45deg);animation:geoOrbit 7s .5s ease-in-out infinite}
+  .geo-float.cross{width:18px;height:18px;opacity:.25;bottom:-16px;left:40%;animation:geoSpin 12s linear infinite}
+  .geo-float.cross::before,.geo-float.cross::after{content:'';position:absolute;background:var(--violet);border-radius:2px}
+  .geo-float.cross::before{width:18px;height:3px;top:7.5px;left:0}
+  .geo-float.cross::after{width:3px;height:18px;top:0;left:7.5px}
+  .geo-float.ring{width:32px;height:32px;border-radius:50%;border:2px dashed var(--violet);opacity:.2;top:10px;left:-36px;animation:geoSpin 15s linear infinite}
+  .geo-float.dot{width:8px;height:8px;border-radius:50%;background:var(--rose);opacity:.4;top:70%;right:-18px;animation:geoPulse 3s ease-in-out infinite}
+  @keyframes geoOrbit{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(6px,-8px) rotate(5deg)}50%{transform:translate(-4px,-12px) rotate(-3deg)}75%{transform:translate(8px,4px) rotate(4deg)}}
+  @keyframes geoSpin{to{transform:rotate(360deg)}}
+  @keyframes geoPulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.6);opacity:.15}}
+
+  .hero-text{flex:1}
+  .hero-text>*{opacity:0;transform:translateY(18px);animation:staggerIn .6s cubic-bezier(.22,1,.36,1) forwards}
+  .hero-text>*:nth-child(1){animation-delay:.2s}
+  .hero-text>*:nth-child(2){animation-delay:.35s}
+  .hero-text>*:nth-child(3){animation-delay:.35s}
+  .hero-text>*:nth-child(4){animation-delay:.5s}
+  .hero-text>*:nth-child(5){animation-delay:.5s}
+  .hero-text>*:nth-child(6){animation-delay:.65s}
+  .hero-text>*:nth-child(7){animation-delay:.8s}
+  @keyframes staggerIn{to{opacity:1;transform:translateY(0)}}
+
+  .scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.4rem;opacity:0;animation:staggerIn .6s 1.2s forwards}
+  .scroll-hint span{font-size:.68rem;font-weight:600;color:var(--text-soft);letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+  .scroll-arrow{width:20px;height:20px;border-right:2px solid var(--coral);border-bottom:2px solid var(--coral);opacity:.5;transform:rotate(45deg);animation:scrollBounce 2s ease-in-out infinite}
+  @keyframes scrollBounce{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.5}50%{transform:rotate(45deg) translate(4px,4px);opacity:.9}}
+
+  .hero-name{font-family:var(--font-display);font-size:3rem;line-height:1.15;margin-bottom:.5rem}
+  .hero-name .hi{color:var(--coral)}
+  .hero-role{font-size:1.05rem;color:var(--text-soft);font-weight:400;margin-bottom:1.5rem;line-height:1.65}
+  .hero-email{font-family:var(--font-mono);font-size:.85rem;color:var(--text-soft);margin-bottom:1rem}
+  .hero-email span{color:var(--coral)}
+  .hero-icons{display:flex;gap:.7rem}
+  .icon-link{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;border:1.5px solid var(--border);color:var(--text-soft);background:var(--card);text-decoration:none;transition:all .3s;backdrop-filter:var(--glass-blur)}
+  .icon-link:hover{color:var(--coral);border-color:var(--coral);background:var(--coral-light);transform:translateY(-3px);box-shadow:0 6px 16px rgba(255,107,107,.15)}
+
+  /* === Content === */
+  .content{max-width:960px;margin:0 auto;padding:0 2rem;position:relative;z-index:1}
+
+  /* Section divider lines */
+  .section{padding:3.5rem 0;position:relative}
+  .section+.section::before{
+    content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:80px;height:2px;border-radius:1px;
+    background:linear-gradient(90deg,transparent,var(--coral),var(--ocean),var(--violet),transparent);
+    opacity:.35;
+  }
+  .section-header{display:flex;align-items:center;gap:.8rem;margin-bottom:2rem}
+  .section-icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;backdrop-filter:var(--glass-blur);border:1px solid rgba(255,255,255,.5);transition:transform .3s}
+  .section-header:hover .section-icon{transform:scale(1.08) rotate(-3deg)}
+  .section-icon.coral{background:var(--coral-light)}
+  .section-icon.ocean{background:var(--ocean-light)}
+  .section-icon.gold{background:var(--gold-light)}
+  .section-icon.violet{background:var(--violet-light)}
+  .section-icon.rose{background:var(--rose-light)}
+  .section-title{font-family:var(--font-display);font-size:1.6rem;color:var(--text)}
+
+  /* === About with drop cap === */
+  .about-card{padding:2.2rem 2.5rem;font-size:1rem;color:var(--text-soft);line-height:1.9;position:relative;overflow:hidden}
+  .about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--coral),var(--ocean),var(--gold),var(--violet));border-radius:20px 20px 0 0}
+  .about-card p+p{margin-top:1rem}
+  .about-card strong{color:var(--text);font-weight:600}
+  .about-card > div > p:first-child::first-letter{
+    font-family:var(--font-display);float:left;font-size:3.2rem;line-height:1;
+    margin-right:.5rem;margin-top:.15rem;color:var(--coral);
+  }
+
+  /* === Research Interests === */
+  .interest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+  .interest-chip{padding:1.2rem 1.4rem;display:flex;align-items:center;gap:.8rem;cursor:default}
+  .interest-chip:nth-child(1){--chip-c:var(--coral);--chip-bg:var(--coral-light)}
+  .interest-chip:nth-child(2){--chip-c:var(--ocean);--chip-bg:var(--ocean-light)}
+  .interest-chip:nth-child(3){--chip-c:var(--violet);--chip-bg:var(--violet-light)}
+  .interest-chip:nth-child(4){--chip-c:var(--gold);--chip-bg:var(--gold-light)}
+  .interest-chip:hover{border-color:var(--chip-c)!important;background:var(--chip-bg)!important;transform:translateY(-3px)}
+  .interest-dot{width:10px;height:10px;border-radius:50%;background:var(--chip-c);flex-shrink:0;position:relative}
+  .interest-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--chip-c);opacity:0;transition:opacity .3s,transform .3s;transform:scale(.8)}
+  .interest-chip:hover .interest-dot::after{opacity:.4;transform:scale(1)}
+  .interest-label{font-weight:600;font-size:.9rem;color:var(--text)}
+
+  /* === Hobbies === */
+  .hobbies-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .hobby-showcase{padding:0;overflow:hidden}
+  .hobby-showcase-img-wrap{position:relative;overflow:hidden}
+  .hobby-showcase-img{width:100%;max-height:280px;object-fit:contain;display:block;transition:transform .6s cubic-bezier(.25,.8,.25,1)}
+  .hobby-showcase:hover .hobby-showcase-img{transform:scale(1.03)}
+  .hobby-showcase-img-wrap::after{
+    content:'';position:absolute;bottom:0;left:0;right:0;height:40px;
+    background:linear-gradient(to top,rgba(255,255,255,.4),transparent);
+    pointer-events:none;
+  }
+  .hobby-showcase-text{padding:1.2rem 1.4rem}
+  .hobby-showcase-title{font-weight:700;font-size:.95rem;color:var(--text);margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem}
+  .hobby-showcase-desc{font-size:.82rem;color:var(--text-soft);line-height:1.5}
+  .hobby-tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.7rem;padding-top:.5rem}
+  .hobby-tag{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.2rem;border-radius:100px;cursor:default;font-weight:600;font-size:.85rem;color:var(--text);background:var(--card);border:1.5px solid var(--card-border);backdrop-filter:var(--glass-blur);transition:all .3s}
+  .hobby-tag:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.05)}
+  .hobby-tag:nth-child(1):hover{border-color:var(--coral);background:var(--coral-light)}
+  .hobby-tag:nth-child(2):hover{border-color:var(--ocean);background:var(--ocean-light)}
+  .hobby-tag:nth-child(3):hover{border-color:var(--violet);background:var(--violet-light)}
+  .hobby-tag:nth-child(4):hover{border-color:var(--gold);background:var(--gold-light)}
+  .hobby-tag:nth-child(5):hover{border-color:var(--rose);background:var(--rose-light)}
+
+  /* === Awards with left accent stripe === */
+  .awards-list{display:flex;flex-direction:column;gap:.8rem}
+  .award-row{padding:1.2rem 1.6rem;display:flex;align-items:center;gap:1.2rem;position:relative;overflow:hidden}
+  .award-row::before{
+    content:'';position:absolute;left:0;top:15%;bottom:15%;width:3px;border-radius:0 2px 2px 0;
+    transition:height .3s,opacity .3s;opacity:.6;
+  }
+  .award-row:nth-child(1)::before{background:var(--gold)}
+  .award-row:nth-child(2)::before{background:var(--coral)}
+  .award-row:nth-child(3)::before{background:var(--ocean)}
+  .award-row:nth-child(4)::before{background:var(--gold)}
+  .award-row:nth-child(5)::before{background:var(--violet)}
+  .award-row:hover{transform:translateX(4px)}
+  .award-row:hover::before{opacity:1;top:10%;bottom:10%}
+  .award-icon-badge{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;backdrop-filter:var(--glass-blur);border:1px solid rgba(255,255,255,.5);font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:-.02em;transition:transform .3s}
+  .award-row:hover .award-icon-badge{transform:scale(1.08)}
+  .award-info{flex:1;min-width:0}
+  .award-name{font-weight:600;font-size:.95rem;color:var(--text);line-height:1.4}
+  .award-meta{font-size:.78rem;color:var(--text-soft);margin-top:.15rem}
+  .award-badge{font-family:var(--font-mono);font-size:.66rem;font-weight:700;padding:.25rem .65rem;border-radius:100px;white-space:nowrap;flex-shrink:0;backdrop-filter:var(--glass-blur)}
+  .badge-gold{background:var(--gold-light);color:#B8860B}
+  .badge-coral{background:var(--coral-light);color:var(--coral)}
+  .badge-ocean{background:var(--ocean-light);color:#2A9D8F}
+
+  /* === Footer with gradient divider === */
+  footer{text-align:center;padding:3rem 2rem 2rem;position:relative;z-index:1}
+  footer::before{
+    content:'';display:block;width:120px;height:2px;margin:0 auto 2rem;border-radius:1px;
+    background:linear-gradient(90deg,transparent,var(--coral),var(--ocean),transparent);opacity:.3;
+  }
+  footer p{font-size:.8rem;color:var(--text-soft)}
+  footer .heart{color:var(--coral);display:inline-block;animation:heartbeat 2s ease-in-out infinite}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.15)}28%{transform:scale(1)}}
+
+  /* === Animations === */
+  @keyframes floatIn{from{opacity:0;transform:translateY(20px) rotate(-6deg)}to{opacity:1;transform:translateY(0) rotate(-3deg)}}
+  .fade-in{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.25,.8,.25,1),transform .7s cubic-bezier(.25,.8,.25,1)}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+
+  /* === Responsive === */
+  @media(max-width:768px){
+    .hero-inner{flex-direction:column;text-align:center;gap:2.5rem}
+    .hero-photo-frame{width:180px;height:180px}
+    .hero-name{font-size:2.2rem}
+    .hero-icons{justify-content:center}
+    .interest-grid{grid-template-columns:1fr 1fr}
+    .hobbies-grid{grid-template-columns:1fr}
+    .award-badge{display:none}
+  }
+  @media(max-width:480px){
+    .hero-name{font-size:1.8rem}
+    .nav-links{gap:.8rem}
+    .nav-links a{font-size:.7rem}
+    .interest-grid{grid-template-columns:1fr}
+    .about-card{padding:1.6rem 1.4rem}
+  }
+
+  [data-lang="zh"]{display:none}
+  body.zh [data-lang="zh"]{display:revert}
+  body.zh [data-lang="en"]{display:none}
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+<div class="blob blob-4"></div>
+
+<audio id="bgm" loop preload="auto" autoplay>
+  <source src="bgm.mp3" type="audio/mpeg">
+</audio>
+
+<nav id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-logo">Yifan Mao</div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#interests">Research</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#awards">Awards</a>
+      </div>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">中/EN</button>
+      <button class="music-btn playing" id="musicBtn" onclick="toggleMusic()" title="Toggle Music">
+        <div class="bar-wrap"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-photo-wrap">
+      <div class="geo-float circle"></div>
+      <div class="geo-float triangle"></div>
+      <div class="geo-float diamond"></div>
+      <div class="geo-float cross"></div>
+      <div class="geo-float ring"></div>
+      <div class="geo-float dot"></div>
+      <div class="hero-photo-frame">
+        <img src="myphoto.jpg" alt="Yifan Mao">
+      </div>
+    </div>
+    <div class="hero-text">
+      <h1 class="hero-name" data-lang="en"><span class="hi">Hi, I'm </span>Yifan Mao</h1>
+      <h1 class="hero-name" data-lang="zh"><span class="hi">你好，我是</span>毛逸凡</h1>
+      <p class="hero-role" data-lang="en">Vice President · Mathematical Modeling Association, Anhui University<br>B.S. in Applied Mathematics & Statistics, SBIAHU</p>
+      <p class="hero-role" data-lang="zh">安徽大学数学建模协会 · 副会长<br>安徽大学纽约石溪学院 · 应用数学与统计学专业</p>
+      <div class="hero-email"><span>✉</span> myfahu@163.com</div>
+      <div class="hero-icons">
+        <a href="#" target="_blank" title="ORCID" class="icon-link"><svg viewBox="0 0 512 512" width="18" height="18"><path fill="currentColor" d="M294.75 188.19h-45.92V342h47.47c67.62 0 83.12-51.34 83.12-76.91 0-41.64-26.54-76.9-84.67-76.9zM256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm-80.79 360.76h-29.84v-207.5h29.84zm-14.92-231.14a19.57 19.57 0 1 1 19.57-19.57 19.64 19.64 0 0 1-19.57 19.57zM300 369h-81V161.26h80.6c76.73 0 110.44 54.83 110.44 103.85C410 318.39 368.38 369 300 369z"/></svg></a>
+        <a href="#" target="_blank" title="GitHub" class="icon-link"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.5.1-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
+        <a href="#" target="_blank" title="Google Scholar" class="icon-link"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.978 0-5.548 1.749-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span data-lang="en">Scroll</span><span data-lang="zh">下滑</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<div class="content">
+  <div id="about" class="section fade-in">
+    <div class="section-header">
+      <div class="section-icon coral">👋</div>
+      <h2 class="section-title" data-lang="en">About Me</h2>
+      <h2 class="section-title" data-lang="zh">关于我</h2>
+    </div>
+    <div class="about-card glass">
+      <div data-lang="en">
+        <p>I am currently a Junior majoring in Applied Mathematics and Statistics (AMS) at Anhui University – Stony Brook Institute (SBIAHU). Serving as the Vice President of the Mathematical Modeling Association, I oversee the design, organization, and execution of various academic activities and events within the community.</p>
+        <p>My passion lies in bridging the gap between classical mathematics and modern technology. With extensive experience in the CUMCM and MCM/ICM, I specialize in tackling complex big data problems by integrating theories like Probability, Stochastic Processes, and Operations Research with cutting-edge techniques in NLP and Computer Vision. Beyond competitions, I am deeply invested in Deep Learning theory. Having explored fields such as Multimodal Learning, Pattern Recognition, AIGC, and Bioinformatics, I am currently focusing my research efforts on AI4Science.</p>
+        <p>I believe that mathematical modeling is about much more than winning awards. It is a journey that fosters teamwork and builds lasting friendships. More importantly, it serves as the perfect launchpad for a research career. The skills I have honed—from literature review and modeling methodologies to LaTeX typesetting—have ignited my passion for scientific discovery and continue to drive my academic growth.</p>
+      </div>
+      <div data-lang="zh">
+        <p>我是安徽大学纽约石溪学院（SBIAHU）应用统计学专业（AMS）的大三学生。目前，我担任校数学建模协会副会长，主要负责协会各类学术活动与赛事的统筹设计与组织工作。</p>
+        <p>在学术竞赛方面，我拥有丰富的实战经验，曾多次参与全国大学生数学建模竞赛（CUMCM）及美国大学生数学建模竞赛（MCM/ICM）。我热衷于攻克大数据类赛题，致力于将概率论、随机过程、运筹学等经典数学理论，与自然语言处理（NLP）、计算机视觉（CV）等前沿技术有机融合，以寻求模型的最优解。此外，我对深度学习理论保持着浓厚的兴趣，曾涉猎多模态学习、模式识别、AIGC 及生物信息学等领域的科研项目，目前正专注于 AI4Science 方向的深入研究。</p>
+        <p>对我而言，数学建模的意义远超奖项本身。它不仅让我收获了宝贵的团队精神与真挚友谊，更是我科研之路的最佳起点。从建模中习得的文献检索能力、严谨的建模思维以及 LaTeX 排版技能，都极大地激发了我的科研热情，并让我受益终身。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="interests" class="section fade-in">
+    <div class="section-header">
+      <div class="section-icon ocean">🔬</div>
+      <h2 class="section-title" data-lang="en">Research Interests</h2>
+      <h2 class="section-title" data-lang="zh">研究兴趣</h2>
+    </div>
+    <div class="interest-grid">
+      <div class="interest-chip glass"><div class="interest-dot"></div><div class="interest-label">Mathematical Modeling</div></div>
+      <div class="interest-chip glass"><div class="interest-dot"></div><div class="interest-label">Optimization Algorithms</div></div>
+      <div class="interest-chip glass"><div class="interest-dot"></div><div class="interest-label">Multimodal Learning</div></div>
+      <div class="interest-chip glass"><div class="interest-dot"></div><div class="interest-label">Bioinformatics</div></div>
+    </div>
+  </div>
+
+  <div id="hobbies" class="section fade-in">
+    <div class="section-header">
+      <div class="section-icon rose">🎨</div>
+      <h2 class="section-title" data-lang="en">Interests & Hobbies</h2>
+      <h2 class="section-title" data-lang="zh">个人爱好</h2>
+    </div>
+    <div class="hobbies-grid">
+      <div class="hobby-showcase glass">
+        <div class="hobby-showcase-img-wrap">
+          <img class="hobby-showcase-img" src="figure1.png" alt="Scientific Figure">
+        </div>
+        <div class="hobby-showcase-text">
+          <div class="hobby-showcase-title">🖌️ <span data-lang="en">Scientific Visualization</span><span data-lang="zh">科研绘图</span></div>
+          <div class="hobby-showcase-desc" data-lang="en">Dedicated to crafting research frameworks that balance utility with visual elegance.</div>
+          <div class="hobby-showcase-desc" data-lang="zh">热衷于设计更实用、更优美的科研框架图。</div>
+        </div>
+      </div>
+      <div class="hobby-showcase glass">
+        <div class="hobby-showcase-img-wrap">
+          <img class="hobby-showcase-img" src="figure2.png" alt="LaTeX Typesetting">
+        </div>
+        <div class="hobby-showcase-text">
+          <div class="hobby-showcase-title">✒️ <span data-lang="en">LaTeX Typesetting</span><span data-lang="zh">LaTeX 排版</span></div>
+          <div class="hobby-showcase-desc" data-lang="en">Keen on exploring advanced typesetting techniques and layout optimization.</div>
+          <div class="hobby-showcase-desc" data-lang="zh">热衷于研究 LaTeX 的高级排版技巧与版面优化。</div>
+        </div>
+      </div>
+      <div class="hobby-tags">
+        <div class="hobby-tag">🏃 <span data-lang="en">Long-distance Running</span><span data-lang="zh">长跑</span></div>
+        <div class="hobby-tag">🎤 <span data-lang="en">Singing</span><span data-lang="zh">唱歌</span></div>
+        <div class="hobby-tag">🎹 <span data-lang="en">Piano</span><span data-lang="zh">钢琴</span></div>
+        <div class="hobby-tag">🍳 <span data-lang="en">Cooking</span><span data-lang="zh">做饭</span></div>
+        <div class="hobby-tag">📷 <span data-lang="en">Photography</span><span data-lang="zh">摄影</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="awards" class="section fade-in">
+    <div class="section-header">
+      <div class="section-icon gold">🏆</div>
+      <h2 class="section-title" data-lang="en">Awards & Honors</h2>
+      <h2 class="section-title" data-lang="zh">荣誉奖项</h2>
+    </div>
+    <div class="awards-list">
+      <div class="award-row glass">
+        <div class="award-icon-badge" style="background:var(--gold-light);color:#B8860B">C</div>
+        <div class="award-info">
+          <div class="award-name" data-lang="en">CUMCM</div>
+          <div class="award-name" data-lang="zh">全国大学生数学建模竞赛</div>
+          <div class="award-meta" data-lang="en">Provincial First Prize · Sept. 2024</div>
+          <div class="award-meta" data-lang="zh">赛区一等奖 · 2024.9</div>
+        </div>
+        <div class="award-badge badge-gold" data-lang="en">1st Prize</div>
+        <div class="award-badge badge-gold" data-lang="zh">赛区一等奖</div>
+      </div>
+      <div class="award-row glass">
+        <div class="award-icon-badge" style="background:var(--coral-light);color:var(--coral)">N</div>
+        <div class="award-info">
+          <div class="award-name" data-lang="en">NECCS</div>
+          <div class="award-name" data-lang="zh">全国大学生英语竞赛</div>
+          <div class="award-meta" data-lang="en">National Second Prize · May 2024</div>
+          <div class="award-meta" data-lang="zh">全国二等奖 · 2024.5</div>
+        </div>
+        <div class="award-badge badge-coral" data-lang="en">2nd Prize</div>
+        <div class="award-badge badge-coral" data-lang="zh">全国二等奖</div>
+      </div>
+      <div class="award-row glass">
+        <div class="award-icon-badge" style="background:var(--ocean-light);color:#2A9D8F">A</div>
+        <div class="award-info">
+          <div class="award-name" data-lang="en">First Class Academic Scholarship</div>
+          <div class="award-name" data-lang="zh">学业优秀一等奖学金</div>
+          <div class="award-meta" data-lang="en">Top 3% · Sept. 2025</div>
+          <div class="award-meta" data-lang="zh">前 3% · 2025.9</div>
+        </div>
+        <div class="award-badge badge-ocean">Top 3%</div>
+      </div>
+      <div class="award-row glass">
+        <div class="award-icon-badge" style="background:var(--gold-light);color:#B8860B">G</div>
+        <div class="award-info">
+          <div class="award-name" data-lang="en">Gengxin Scholarship</div>
+          <div class="award-name" data-lang="zh">庚新奖学金</div>
+          <div class="award-meta" data-lang="en">Top 2% · Sept. 2024</div>
+          <div class="award-meta" data-lang="zh">前 2% · 2024.9</div>
+        </div>
+        <div class="award-badge badge-gold">Top 2%</div>
+      </div>
+      <div class="award-row glass">
+        <div class="award-icon-badge" style="background:var(--violet-light);color:var(--violet)">T</div>
+        <div class="award-info">
+          <div class="award-name" data-lang="en">"Three-Good Student" Award</div>
+          <div class="award-name" data-lang="zh">安徽大学三好学生</div>
+          <div class="award-meta" data-lang="en">Top 3% · 2024 & 2025</div>
+          <div class="award-meta" data-lang="zh">前 3% · 2024 & 2025</div>
+        </div>
+        <div class="award-badge badge-coral">Top 3%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p data-lang="en">© 2026 Yifan Mao <span class="heart">♥</span></p>
+  <p data-lang="zh">© 2026 毛逸凡 <span class="heart">♥</span></p>
+</footer>
+
+<script>
+  // Intersection observer for fade-in
+  const observer=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.08});
+  document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+  // Nav scroll shadow
+  const nav=document.getElementById('mainNav');
+  window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>20)},{passive:true});
+
+  // Language
+  let currentLang='en';
+  function toggleLang(){currentLang=currentLang==='en'?'zh':'en';document.body.classList.toggle('zh',currentLang==='zh');document.getElementById('langBtn').textContent=currentLang==='en'?'中/EN':'EN/中'}
+
+  // Music
+  const bgm=document.getElementById('bgm'),musicBtn=document.getElementById('musicBtn');
+  let musicPlaying=true;
+  function toggleMusic(){if(musicPlaying){bgm.pause();musicBtn.classList.remove('playing')}else{bgm.volume=.35;bgm.play().catch(()=>{});musicBtn.classList.add('playing')}musicPlaying=!musicPlaying}
+  bgm.volume=.35;
+  bgm.play().then(()=>{musicPlaying=true;musicBtn.classList.add('playing')}).catch(()=>{
+    musicPlaying=false;musicBtn.classList.remove('playing');
+    function unlock(){bgm.volume=.35;bgm.play().then(()=>{musicPlaying=true;musicBtn.classList.add('playing')}).catch(()=>{});['click','touchstart','scroll','keydown'].forEach(e=>document.removeEventListener(e,unlock))}
+    ['click','touchstart','scroll','keydown'].forEach(e=>document.addEventListener(e,unlock,{once:true}));
+  });
+
+  // Geometric canvas
+  (function(){
+    const c=document.getElementById('heroCanvas'),x=c.getContext('2d');let W,H,s=[],m={x:-999,y:-999};
+    const co=['rgba(255,107,107,.12)','rgba(78,205,196,.12)','rgba(255,179,71,.10)','rgba(167,139,250,.10)','rgba(244,114,182,.08)'];
+    function re(){const h=c.parentElement;W=c.width=h.offsetWidth;H=c.height=h.offsetHeight}
+    function cr(){s=[];const n=Math.min(Math.floor(W*H/18000),50);for(let i=0;i<n;i++)s.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,sz:Math.random()*18+6,r:Math.random()*Math.PI*2,rs:(Math.random()-.5)*.008,t:Math.floor(Math.random()*5),c:co[Math.floor(Math.random()*co.length)],a:Math.random()*.5+.3,p:Math.random()*.3+.05})}
+    function ds(s){x.save();const dx=(m.x-W/2)*s.p*.02,dy=(m.y-H/2)*s.p*.02;x.translate(s.x+dx,s.y+dy);x.rotate(s.r);x.globalAlpha=s.a;
+      if(s.t===0){x.beginPath();x.arc(0,0,s.sz/2,0,Math.PI*2);x.fillStyle=s.c;x.fill()}
+      else if(s.t===1){x.beginPath();for(let i=0;i<3;i++){const a=i*2*Math.PI/3-Math.PI/2;x[i===0?'moveTo':'lineTo'](Math.cos(a)*s.sz/2,Math.sin(a)*s.sz/2)}x.closePath();x.strokeStyle=s.c;x.lineWidth=1.5;x.stroke()}
+      else if(s.t===2){x.beginPath();x.roundRect(-s.sz/2,-s.sz/2,s.sz,s.sz,3);x.fillStyle=s.c;x.fill()}
+      else if(s.t===3){x.beginPath();x.arc(0,0,s.sz/2,0,Math.PI*2);x.strokeStyle=s.c;x.lineWidth=1.5;x.stroke()}
+      else{x.fillStyle=s.c;x.fillRect(-s.sz/2,-1,s.sz,2);x.fillRect(-1,-s.sz/2,2,s.sz)}
+      x.restore()}
+    function dc(){for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++){const d=Math.hypot(s[i].x-s[j].x,s[i].y-s[j].y);if(d<120){x.save();x.globalAlpha=(1-d/120)*.06;x.strokeStyle='#FF6B6B';x.lineWidth=.8;x.beginPath();x.moveTo(s[i].x,s[i].y);x.lineTo(s[j].x,s[j].y);x.stroke();x.restore()}}}
+    function an(){x.clearRect(0,0,W,H);dc();s.forEach(e=>{e.x+=e.vx;e.y+=e.vy;e.r+=e.rs;if(e.x<-e.sz)e.x=W+e.sz;if(e.x>W+e.sz)e.x=-e.sz;if(e.y<-e.sz)e.y=H+e.sz;if(e.y>H+e.sz)e.y=-e.sz;ds(e)});requestAnimationFrame(an)}
+    document.addEventListener('mousemove',e=>{m.x=e.clientX;m.y=e.clientY});
+    window.addEventListener('resize',()=>{re();cr()});re();cr();an();
+    const sh=document.querySelector('.scroll-hint');
+    if(sh)window.addEventListener('scroll',()=>{sh.style.opacity=Math.max(0,1-window.scrollY/200)},{passive:true});
+  })();
+</script>
+
+</body>
+</html>
